@@ -1,46 +1,34 @@
-# PesaPap Fintech & Mobile Money Growth Analytics (Capstone Track B)
+# PesaPap Growth & Experimentation Capstone (Track B)
 
-**Repository:** `plp-capstone-b-harith-parvez`  
-**Author:** Harith Parvez | Mombasa, Kenya  
-**Track:** Track B — Fintech and Mobile Money
+**Author:** Harith Parvez  
+**Track:** Track B — Fintech & Mobile Money  
+**Repository:** `plp-capstone-b-harith-parvez`
 
-## Business Problem
-PesaPap, a Kenyan digital-payments start-up, scaled rapidly in H1 2026 but lacked a unified view of transaction drivers, customer retention, and the impact of its simplified onboarding A/B experiment. This capstone delivers a reproducible SQLite + Python analytics pipeline, executive visual report, Excel stakeholder summary, and presentation deck to guide H2 2026 growth allocation.
+## Business Problem & Objectives
+This capstone evaluates user growth, transaction volume, cohort retention, customer value segments, and onboarding experimentation for **PesaPap** across user and transaction records:
 
-## Key Findings
-* **Onboarding Experiment:** Simplified onboarding (Group B) lifted conversion from ~11.0% to ~14.5% (+3.5 percentage points, $p < 0.05$).
-* **Revenue Drivers:** Send Money and Airtime lead product TPV; Nairobi and Mombasa lead regional volume.
-* **Customer Value & Retention:** Champions and Loyal RFM segments drive >70% of TPV, while monthly cohort retention holds steady at ~50–55% across full months.
-
-## Tools Used
-* **Languages & Querying:** Python 3, SQL (SQLite)
-* **Libraries:** `pandas`, `numpy`, `scipy`, `matplotlib`, `seaborn`, `openpyxl`
-* **BI & Reporting:** Looker Studio, Excel, Markdown, PDF
-
-## Dashboard & Visual Report
-* **Visual Report & Dashboard Preview:** See [`reports/visual_report.pdf`](reports/visual_report.pdf) and [`reports/dashboard.png`](reports/dashboard.png).
-* **Interactive Looker Studio Dashboard:** [PesaPap H1 2026 Growth Dashboard](https://lookerstudio.google.com/) *(optional: connect `data/transactions.csv` in Looker Studio and paste your public share link here)*.
+* **Data Integrity & Compliance:** Conduct a six-dimension data quality audit and logged cleaning pipeline while safeguarding user privacy under the **Kenya Data Protection Act** via salted SHA-256 pseudonymisation rather than storing raw phone numbers.
+* **Exploratory Data Analysis & SQL:** Analyse univariate distributions, product and monthly transaction trends, cohort retention, and SQL queries using `JOIN`s, `GROUP BY ... HAVING`, and window functions.
+* **Segmentation & Experimentation:** Build an eight-metric KPI scorecard, apply **RFM (Recency, Frequency, Monetary)** segmentation, and test onboarding conversion lift between Control (Group A) and Treatment (Group B) using a Chi-Square test and 95% confidence interval.
+* **Stakeholder Reporting:** Deliver structured spreadsheet summaries, a multi-page visual report, and a 10-minute presentation slide deck alongside the executive summary.
 
 ## Repository Structure
+
 ```text
 plp-capstone-b-harith-parvez/
-├── README.md
-├── requirements.txt
-├── .gitignore
-├── data/
-│   ├── README.md
-│   └── generate_data.py
-├── src/
-│   └── cleaning.py
 ├── notebooks/
 │   ├── 01_cleaning.ipynb
 │   ├── 02_eda.ipynb
 │   └── 03_analysis.ipynb
+├── reports/
+│   ├── pesapap_stakeholder_summary.xlsx
+│   ├── visual_report.pdf
+│   ├── pesapap_capstone_presentation.pdf
+│   ├── dashboard.png
+│   └── [Executive Summary file]
+├── data/
+│   └── README.md
 ├── sql/
-│   └── queries.sql
-└── reports/
-    ├── executive_summary.md
-    ├── visual_report.pdf
-    ├── dashboard.png
-    ├── slides.pdf
-    └── stakeholder_summary.xlsx
+├── src/
+├── requirements.txt
+└── README.md
